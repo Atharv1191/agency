@@ -8,6 +8,7 @@ import Teams from './componants/Teams'
 import ContactUs from './componants/ContactUs'
 import { Toaster } from 'react-hot-toast'
 import Footer from './componants/Footer'
+import About from './componants/About'
 
 const App = () => {
   const [theme, setTheme] = useState(localStorage.getItem('theme') ? localStorage.getItem("theme") : "light")
@@ -49,6 +50,7 @@ const App = () => {
       <Toaster />
       <Navbar theme={theme} setTheme={setTheme} />
       <Hero />
+      <About/>
       <TrustedBy />
       <Services />
       <OurWork />

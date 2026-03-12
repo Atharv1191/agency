@@ -5,6 +5,7 @@ import toast from 'react-hot-toast'
 import { motion } from 'motion/react'
 
 const ContactUs = () => {
+
   const onSubmit = async (event) => {
     event.preventDefault()
 
@@ -20,7 +21,7 @@ const ContactUs = () => {
       const data = await response.json()
 
       if (data.success) {
-        toast.success('Form Submitted Successfully')
+        toast.success('Registration submitted successfully')
         event.target.reset()
       } else {
         toast.error(data.message)
@@ -39,9 +40,10 @@ const ContactUs = () => {
       id="contact-us"
       className="flex flex-col items-center gap-10 px-4 sm:px-12 lg:px-24 xl:px-40 text-gray-700 pt-32 dark:text-white"
     >
+
       <Title
-        title="Reach out to us"
-        desc="From strategy to execution, we craft digital solutions that move your business forward."
+        title="Register Your Interest"
+        desc="Join the Institute of Digital Risk community and learn more about our training programs, research initiatives and industry collaborations."
       />
 
       <motion.form
@@ -52,18 +54,19 @@ const ContactUs = () => {
         onSubmit={onSubmit}
         className="grid sm:grid-cols-2 gap-6 max-w-2xl w-full bg-white/10 dark:bg-black/20 backdrop-blur-md p-6 sm:p-8 rounded-2xl shadow-lg"
       >
+
         {/* Name */}
         <div>
           <label className="block mb-2 text-sm font-medium">
-            Your Name
+            Name
           </label>
           <div className="flex items-center gap-2 px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800">
-            <img src={assets.person_icon} alt="Person Icon" className="w-5 h-5 opacity-70" />
+            <img src={assets.person_icon} alt="" className="w-5 h-5 opacity-70" />
             <input
               name="name"
               required
               type="text"
-              placeholder="Enter Your Name"
+              placeholder="Enter your name"
               className="w-full p-3 text-sm outline-none bg-transparent"
             />
           </div>
@@ -72,15 +75,15 @@ const ContactUs = () => {
         {/* Email */}
         <div>
           <label className="block mb-2 text-sm font-medium">
-            Email Id
+            Email
           </label>
           <div className="flex items-center gap-2 px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800">
-            <img src={assets.email_icon} alt="Email Icon" className="w-5 h-5 opacity-70" />
+            <img src={assets.email_icon} alt="" className="w-5 h-5 opacity-70" />
             <input
               name="email"
               required
               type="email"
-              placeholder="Enter Your Email"
+              placeholder="Enter your email"
               className="w-full p-3 text-sm outline-none bg-transparent"
             />
           </div>
@@ -95,7 +98,7 @@ const ContactUs = () => {
             name="message"
             required
             rows={6}
-            placeholder="Enter your message"
+            placeholder="Tell us about your interest in digital risk training"
             className="w-full p-3 text-sm outline-none rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 resize-none"
           />
         </div>
@@ -106,10 +109,13 @@ const ContactUs = () => {
             type="submit"
             className="flex items-center gap-2 bg-primary text-white text-sm px-10 py-3 rounded-full cursor-pointer hover:scale-105 transition-transform"
           >
-            Submit <img className="w-4" src={assets.arrow_icon} alt="Arrow Icon" />
+            Register Interest
+            <img className="w-4" src={assets.arrow_icon} alt="" />
           </button>
         </div>
+
       </motion.form>
+
     </motion.div>
   )
 }
